@@ -1,0 +1,42 @@
+[
+  {
+    "task": "tworoom",
+    "case": 1,
+    "lewmSeconds": 0.5705399999999999,
+    "l2wmSeconds": 0.05814,
+    "frames": 26,
+    "fps": 10,
+    "waitScale": 8,
+    "leadSeconds": 0.35
+  },
+  {
+    "task": "pusht",
+    "case": 2,
+    "lewmSeconds": 0.57087,
+    "l2wmSeconds": 0.05867,
+    "frames": 26,
+    "fps": 10,
+    "waitScale": 8,
+    "leadSeconds": 0.35
+  },
+  {
+    "task": "cube",
+    "case": 1,
+    "lewmSeconds": 0.5740299999999999,
+    "l2wmSeconds": 0.06031,
+    "frames": 26,
+    "fps": 10,
+    "waitScale": 8,
+    "leadSeconds": 0.35
+  },
+  {
+    "task": "reacher",
+    "case": 3,
+    "lewmSeconds": 0.57398,
+    "l2wmSeconds": 0.05998,
+    "frames": 26,
+    "fps": 10,
+    "waitScale": 8,
+    "leadSeconds": 0.35
+  }
+]

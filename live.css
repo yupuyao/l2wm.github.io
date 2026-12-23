@@ -1,0 +1,234 @@
+/* Three-column desktop instrument, with a separate compact grid for touch. */
+.lab {--field:min(45vw, max(382px,100svh - var(--header) - 156px), 700px)}
+.workspace {
+  min-height:calc(100svh - var(--header));
+  display:grid;
+  grid-template-columns:minmax(204px,1fr) var(--field) minmax(214px,1fr);
+  column-gap:clamp(22px,4vw,74px);
+  row-gap:16px;
+  align-items:center;
+  align-content:center;
+  padding:24px 0;
+  font-size:15px;
+}
+.workspace h1 {font-size:clamp(36px,3.3vw,54px);font-weight:500;line-height:1.12;letter-spacing:-.06em}
+.workspace h2 {font-weight:500;letter-spacing:-.035em;font-size:21px;line-height:1.2}
+.control-panel,.planning-panel {display:flex;flex-direction:column;justify-content:space-between;gap:20px;height:clamp(440px,var(--field),580px)}
+.control-panel {width:min(100%,276px)}
+.planning-panel {justify-self:end;width:min(100%,276px);justify-content:flex-start;gap:clamp(24px,4.8svh,50px)}
+.lab-heading .connection {display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--quiet);font-size:13px}
+.connection::before {content:"";width:7px;height:7px;border-radius:50%;background:#8595ac}
+.is-ready .connection::before {background:var(--blue)}
+.connection.offline::before {background:#c85e24}
+.drive {display:flex;flex-direction:column;align-items:center;gap:15px}
+.joystick {
+  width:clamp(114px,20.6svh,180px);aspect-ratio:1;position:relative;border-radius:50%;
+  display:grid;place-items:center;color:var(--blue);
+  user-select:none;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
+}
+.dial {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.joystick:active {cursor:grabbing}
+#knob {position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;
+  border:1px solid #b4c4e2;box-shadow:0 2px 6px #233e731a;pointer-events:none;
+  transition:transform .15s ease-out,border-color .15s;display:grid;place-items:center}
+#knob::before,#knob::after {content:"";position:absolute;aspect-ratio:1;border-radius:50%}
+#knob::before {width:78%;border:1px solid #e2e9f6}
+#knob::after {width:22%;background:var(--blue)}
+.joystick.steering #knob {border-color:var(--blue)}
+.joystick:active #knob {transition:none}
+.keyboard-hint {display:flex;gap:4px;align-items:center;font-size:13px}
+.keyboard-hint kbd {font:500 12px Inter,Arial,sans-serif;color:#293b57;display:grid;place-items:center;
+  width:22px;height:23px;border:1px solid #ced7e5;border-radius:5px;transition:background .16s,color .16s}
+.keyboard-hint .held {color:#fff;background:var(--blue);border-color:var(--blue)}
+.keyboard-hint span {margin-left:6px;color:var(--quiet)}
+.strength,.start-picker,.interval,.toggle,.metric,.stage-head,.stage-foot {display:flex;align-items:center;justify-content:space-between}
+output,#step-label,#goal-distance,.metric b {font:400 14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+output {color:var(--blue)}
+#strength {width:100%;margin:7px 0 15px;height:20px;accent-color:var(--blue);cursor:pointer;display:block;appearance:none;background:transparent}
+#strength::-webkit-slider-runnable-track {height:4px;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--amount,27.778%),#d5ddec var(--amount,27.778%))}
+#strength::-webkit-slider-thumb {appearance:none;margin-top:-6px;width:16px;height:16px;border-radius:50%;background:var(--blue)}
+#strength::-moz-range-track {height:4px;border-radius:3px;background:#d5ddec}
+#strength::-moz-range-progress {background:var(--blue);height:4px}
+#strength::-moz-range-thumb {width:16px;height:16px;border:0;border-radius:50%;background:var(--blue)}
+.workspace .segmented {font-size:14px}
+.workspace .segmented button {min-height:30px;min-width:61px;padding:3px 11px}
+.tools {display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+.tools button {min-height:42px;border:1px solid #cdd6e4;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;transition:background .18s,color .18s,border-color .18s}
+.tools svg {width:16px;height:16px}
+.tools kbd {font:400 11px var(--mono);color:var(--quiet);margin-left:3px}
+.tools button:hover {border-color:#afc0e2;color:var(--blue);background:#f5f8ff}
+.tools button:active {background:var(--pale)}
+.tools button:disabled {color:var(--quiet)}
+.resume-glyph,#pause[aria-pressed="true"] .pause-glyph {display:none}
+#pause[aria-pressed="true"] .resume-glyph {display:block}
+#pause[aria-pressed="true"] {color:var(--blue);border-color:#adc6fa}
+.stage {align-self:center;min-width:0}
+.stage-head,.stage-foot {margin-inline:5.35%;height:32px}
+.stage-head {gap:14px;justify-content:start}
+#step-label,.hint {color:var(--quiet);font-size:13px}
+.hint {margin-left:auto}
+.canvas-wrap {position:relative}
+#world {display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.stage-note {position:absolute;bottom:10%;margin:auto;inset-inline:10%;text-align:center;padding:10px 14px;border-radius:8px;box-shadow:0 3px 15px #253d7714;background:#fff;color:#8d381d;font-size:14px}
+.stage-foot {justify-content:start;gap:16px}
+#nav-status {font-size:15px;color:var(--blue);font-weight:500;font-variant-numeric:tabular-nums}
+#nav-status[title]:not([title=""]) {color:#b34519}
+#goal-distance {font-size:13px;color:var(--quiet)}
+#cancel-goal {margin-left:auto;color:var(--quiet);font-size:14px;min-height:32px}
+#cancel-goal:disabled {visibility:hidden}
+#cancel-goal:hover {color:var(--blue)}
+.options,.metrics {display:grid;gap:clamp(10px,1.65svh,18px)}
+.options h2,.metrics h2 {margin-bottom:6px}
+.toggle {flex-direction:row-reverse;cursor:pointer;min-height:32px}
+.toggle input {appearance:none;margin:0;cursor:pointer;background:#d3dbe7;border:none;border-radius:18px;width:38px;height:22px;padding:3px;transition:background .18s}
+.toggle input::after {content:"";display:block;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #22396920;transition:transform .18s}
+.toggle input:checked {background:var(--blue)}
+.toggle input:checked::after {transform:translateX(16px)}
+.interval {font-size:14px;color:var(--quiet)}
+.interval select {min-height:34px;padding:2px 9px;background:var(--paper);border:1px solid #cbd4e3;border-radius:7px;color:var(--ink)}
+.interval select:disabled {color:var(--quiet);opacity:.7}
+.metrics {border-top:1px solid var(--line);padding-top:clamp(16px,3svh,32px)}
+.metric {font-size:14px;color:var(--quiet)}
+.metric b {color:var(--ink)}
+.primary b {color:var(--blue)}
+.primary .short {display:none}
+#latency {display:block;width:100%;height:clamp(35px,6svh,55px);border-bottom:1px solid var(--line);margin-top:-6px}
+.workspace .key {grid-column:2;justify-content:center}
+@media (min-width:901px) and (min-height:711px) {
+  .options {gap:clamp(13px,2.3svh,22px)}
+  .metrics {gap:clamp(12px,1.95svh,20px);padding-top:clamp(18px,3svh,32px)}
+  .primary b {font-size:clamp(16px,1.53vw,22px);letter-spacing:-.048em}
+  #latency {height:clamp(42px,7.4svh,70px)}
+  .control-panel,.planning-panel {height:clamp(478px,var(--field),578px)}
+}
+@media (max-width:1250px) {
+  .tools kbd {display:none}
+}
+@media (min-width:901px) and (max-width:1130px) {
+  .lab {--gutter:3.5vw;--field:min(43vw,100svh - 218px)}
+  .workspace {column-gap:2vw}
+  .metric,.metric b {font-size:13px}
+  .stage-head {gap:10px}
+  .workspace h2 {font-size:19px}
+  .workspace kbd {display:none}
+}
+@media (min-width:901px) and (max-height:710px) {
+  .lab {--header:58px;--field:min(43vw, max(345px,100svh - 181px))}
+  .workspace {padding:12px 0;row-gap:8px}
+  .control-panel,.planning-panel {height:auto;gap:16px}
+  .drive {gap:6px}
+  .lab-heading .connection {margin-top:4px}
+  .workspace h1 {font-size:34px}
+  .options,.metrics {gap:7px}
+  .options h2,.metrics h2 {margin:0}
+}
+@media (max-width:900px), (max-height:580px) {
+  .lab {--header:60px}
+  .workspace {
+    --room:min(98vw, max(260px,100svh - 490px),510px);
+    --gap:clamp(6px,1svh,11px);
+    min-height:0;max-width:520px;padding:13px 0 14px;grid-template-columns:34% minmax(0,1fr);
+    column-gap:20px;row-gap:var(--gap);font-size:14px;
+    grid-template-areas:
+      "heading heading"
+      "stage-head stage-head"
+      "canvas canvas"
+      "stage-foot stage-foot"
+      "drive tuning"
+      "tools tools"
+      "options options"
+      "metrics metrics"
+      "key key";
+  }
+  .control-panel,.stage,.planning-panel {display:contents}
+  .lab-heading {grid-area:heading;display:flex;align-items:center;justify-content:space-between}
+  .workspace h1 {font-size:27px}
+  .lab-heading .connection {margin:0;font-size:12px}
+  .stage-head {grid-area:stage-head;height:21px;gap:10px}
+  .stage-head,.stage-foot {margin:0}
+  .stage-head h2 {font-size:16px}
+  .hint,#step-label {font-size:12px}
+  .canvas-wrap {grid-area:canvas;justify-self:center;width:var(--room);margin-block:calc(-.023 * var(--room))}
+  .stage-foot {grid-area:stage-foot;height:30px;gap:12px}
+  #nav-status,#cancel-goal {font-size:14px}
+  #goal-distance {font-size:12px}
+  .drive {grid-area:drive}
+  .joystick {width:min(100%,clamp(88px,12.5svh,120px))}
+  .keyboard-hint,.tools kbd,.options h2,.metrics h2,#latency {display:none}
+  .tuning {grid-area:tuning}
+  #strength {margin:4px 0 9px}
+  .workspace .segmented button {min-height:28px;min-width:52px;padding-inline:10px;font-size:13px}
+  .tools {grid-area:tools;grid-template-columns:1fr 1fr}
+  .tools button {min-height:37px}
+  .options {grid-area:options;grid-template-columns:auto auto 1fr;gap:10px;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+  .toggle {flex-direction:row;justify-content:start;gap:7px}
+  .toggle:last-child {justify-self:end}
+  .interval {font-size:13px}
+  .interval span,.primary span:first-child {display:none}
+  .primary .short {display:inline}
+  .interval select {min-height:31px;font-size:13px;padding-inline:4px}
+  .metrics {grid-area:metrics;grid-template-columns:1fr 1fr;gap:7px 24px;padding-top:10px}
+  .metric {font-size:12px;gap:3px;line-height:1.2}
+  .metric b {font-size:12px;white-space:nowrap}
+  .workspace .key {grid-area:key;padding-top:8px}
+}
+@media (max-width:900px) and (max-height:790px), (max-height:580px) {
+  .lab {--header:52px}
+  .workspace {--gap:5px;--room:min(98vw, max(240px,100svh - 417px));padding-block:7px}
+  .lab-heading h1 {font-size:23px}
+  .tools button {min-height:34px}
+  .options {gap:8px;padding-top:4px}
+  .metrics {padding-top:7px;gap:5px 14px}
+  .workspace .key {padding-top:5px}
+}
+@media (max-width:385px) {
+  .workspace {column-gap:10px}
+  .toggle {gap:5px}
+  .toggle input {width:32px;height:20px}
+  .toggle input::after {width:14px;height:14px}
+  .toggle input:checked::after {transform:translateX(12px)}
+  .interval select {padding-inline:2px}
+  .options {gap:6px;font-size:12px}
+  .stage-foot {gap:7px}
+  .metrics {column-gap:12px}
+  .metric b {font-size:11px}
+  .workspace .key {gap:12px}
+}
+@media (max-height:680px) and (max-width:740px) {
+  .lab {--header:46px}
+  .lab-heading {display:none}
+  .workspace {--room:min(96vw,max(210px,100svh - 380px));--gap:4px}
+  .workspace .key {padding-top:1px}
+  #strength {margin-block:2px}
+}
+@media (min-width:560px) and (max-height:580px) {
+  .lab {--header:46px;--gutter:3vw}
+  .workspace {
+    --gap:clamp(4px,1.55svh,9px);--room:min(100%,100svh - 114px);
+    max-width:1020px;min-height:calc(100svh - var(--header));
+    grid-template-columns:minmax(0,1.3fr) minmax(83px,.44fr) minmax(0,1fr);
+    grid-template-areas:"stage heading heading" "stage drive tuning" "stage tools tools" "stage options options" "stage metrics metrics" "stage key key";
+    column-gap:clamp(12px,2.5vw,29px);
+  }
+  .stage {display:block;grid-area:stage}
+  .canvas-wrap {margin:auto}
+  .stage-head,.stage-foot {margin:auto;max-width:max(280px,var(--room));gap:8px}
+  .lab-heading {display:flex}
+  .joystick {width:min(100%,clamp(90px,26svh,140px))}
+  .workspace .key {padding:0}
+}
+@media (min-width:560px) and (max-height:365px) {
+  .workspace {--gap:3px}
+  .lab-heading,.workspace .key {display:none}
+}
+@media (min-width:560px) and (max-width:705px) and (max-height:580px) {
+  .workspace {column-gap:10px;grid-template-columns:minmax(0,1.2fr) 80px minmax(0,1fr)}
+  .workspace .segmented button {padding-inline:6px;min-width:42px}
+  .stage-head .hint {display:none}
+  .stage-foot {flex-wrap:wrap;gap:4px}
+  #nav-status,#cancel-goal,.options,.metric b {font-size:12px}
+  .toggle input {width:32px;height:20px}
+  .toggle input::after {width:14px;height:14px}
+  .toggle input:checked::after {transform:translateX(12px)}
+  .options,.toggle {gap:4px}
+}

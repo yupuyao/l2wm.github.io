@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 122" fill="#101b30" role="img" aria-label="L squared WM">
+  <title>L²WM</title>
+  <style>
+    .small {display:none}
+    @media (max-width:180px) { .small {display:inline} .large {display:none} }
+  </style>
+  <!-- The foot of L and the two inside joins of W share a slope. -->
+  <path d="M0 2H20V103H94L99 122H0Z"/>
+  <path d="M82 2H103L126 95L152 2H172L198 95L221 2H242L209 122H187L162 34L137 122H115Z"/>
+  <path d="M252 122V2H277L321 94L365 2H390V122H371V33L330 119H312L271 33V122Z"/>
+  <!-- Two optical sizes keep the exponent distinct at navigation size. -->
+  <path class="small" fill="#154ad9" d="M30 19C30 7 39 0 52 0C65 0 74 7 74 18C74 28 67 33 58 40L44 50H75V60H30V50L52 33C60 27 63 23 63 18C63 13 59 10 52 10C45 10 41 13 41 19Z"/>
+  <g class="large" fill="none" stroke="#154ad9" stroke-width="3.1" stroke-linejoin="round">
+    <path d="M31 19C31 -4 72 -5 72 17C72 35 40 41 40 52H75"/>
+    <path d="M35.6 19C35.6 2 67.4 1 67.4 17C67.4 31 35.6 39 35.6 55.8H75"/>
+    <path d="M40.2 19C40.2 8 62.8 7 62.8 17C62.8 28 31 35 31 59.6H75"/>
+  </g>
+</svg>

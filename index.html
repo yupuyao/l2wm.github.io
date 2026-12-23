@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore L²WM, a locally linear world model for visual prediction and planning.">
+  <title>L²WM — The Geometry of Action-Induced Change in World Models</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/wordmark.svg" as="image">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="site.css?v=paper-8">
+</head>
+<body>
+<header class="masthead wrap">
+  <span class="identity"><img class="mark" src="./assets/mark.svg" width="40" height="32" alt=""><img class="type" src="./assets/wordmark.svg" width="66" height="21" alt="L²WM"></span>
+  <nav aria-label="Project resources">
+    <a class="nav-explore" href="live/">Explore Live Lab <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/yupuyao/l2wm" target="_blank" rel="noopener">Code <span aria-hidden="true">⌘</span></a>
+    <a href="https://huggingface.co/collections/greycat111/l2wm-6b2c0234d4088ad35e103a13" target="_blank" rel="noopener">Weight <span aria-hidden="true">&#8599;</span></a>
+    <!-- TODO: replace aria-disabled with href="https://arxiv.org/abs/ARXIV_ID" when available -->
+    <a class="paper-pending" aria-disabled="true" title="Coming soon on arXiv">Paper <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="cover">
+    <div class="cover-type">
+      <h1>The Geometry of <span>Action-Induced</span> Change in World Models</h1>
+      <p class="byline"><a href="https://yupuyao.github.io/">Yupu Yao</a>, <a href="https://lcheng.org/">Lu Cheng</a></p>
+      <p class="claim">Pennsylvania State University</p>
+    </div>
+    <a class="lab-preview" href="live/" aria-label="Open Live Lab — interactive TwoRoom planning">
+      <div class="preview-head">
+        <span class="preview-name">Live Lab <span class="preview-enter" aria-hidden="true">↗</span></span>
+        <span id="preview-status">Loading model</span>
+      </div>
+      <canvas id="preview-world" width="1120" height="1120" aria-label="CEM candidates and predicted TwoRoom trajectory"></canvas>
+      <div class="preview-foot">
+        <div class="key" aria-label="Trajectory legend">
+          <span><i class="sample"></i>Candidates</span><span><i class="selected"></i>Plan</span><span><i class="actual"></i>Rollout</span>
+        </div>
+        <span class="step-time" title="Predictor and decoder time per step"><span>Inference </span><b id="preview-latency">—</b> ms</span>
+      </div>
+    </a>
+  </div>
+  <section id="experience" class="section">
+    <div class="section-heading">
+      <h2>Experience</h2>
+    </div>
+    <div id="speed-showcases"></div>
+  </section>
+  <section id="low-rank" class="section" aria-labelledby="low-rank-heading">
+    <div class="section-heading"><h2 id="low-rank-heading">Low-Rank Dynamics</h2></div>
+    <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback
+           tabindex="-1" aria-label="Low-rank updates in TwoRoom"
+           aria-description="All 192 latent coordinates change in the opening prediction. In the update basis, 160 stay fixed and the first two singular directions carry 97.3% of the update energy. Blue indicates an increase and orange a decrease.">
+      <source media="(max-aspect-ratio: 1/1)" src="rank/low-rank-portrait.trim.mp4" type="video/mp4">
+      <source src="rank/low-rank-motion.trim.mp4" type="video/mp4">
+      A recording of L²WM predictions in TwoRoom.
+    </video>
+  </section>
+
+  <section id="abstract" class="section text-layout">
+    <h2>Abstract</h2>
+    <div>
+      <p>World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality. Counterfactual simulator probes across four visual control benchmarks reveal that immediate action-induced latent responses are locally low-dimensional even when states are high-dimensional, and that the dominant response subspaces rotate across physical configurations. Motivated by this geometry, we introduce the Locally Linear WM (L²WM), which preserves the full latent state through a residual connection while factoring each transition into a history-conditioned low-rank update subspace and an action-dependent coordinate mixer. This separation lets candidate actions be encoded in parallel without discarding recurrent state updates. Across four benchmarks, L²WM reaches 93.3% average planning success across three seeds, improving on LeWM by 10.0 percentage points while cutting mean planning latency by a factor of 9.66. Holding the learned update subspace fixed along a rollout lowers planning success by 5.9 percentage points and degrades multi-step action ranking. The local geometry of action-induced change thus offers a practical principle for designing fast, accurate WMs.</p>
+    </div>
+  </section>
+  <section id="method" class="section">
+    <div class="section-heading"><h2>Method</h2></div>
+    <figure class="study hero"><div class="pair"><div><img loading="lazy" width="4896" height="1939" src="assets/paper/hero.svg" alt="Three Reacher poses, fingertip displacements and centered LeWM responses in a common PCA plane."></div><div aria-hidden="true"><img loading="lazy" width="4896" height="1939" src="assets/paper/hero.svg" alt="Three Reacher poses, fingertip displacements and centered LeWM responses in a common PCA plane."></div></div><figcaption>The diamonds mark the same action in each pose. In the full representation, 95% of the variance takes 73 directions for states and just 4.5 on average for responses at a fixed pose. The two plotted axes capture 34.9% of fitting variance.</figcaption></figure>
+    <figure class="study operator"><div tabindex="0"><img loading="lazy" width="11280" height="3750" src="assets/paper/operator.svg" alt="A shared visual encoder feeds MuLO. History selects the read and write directions, and the action mixes the resulting coordinates."></div></figure>
+  </section>
+  <section id="results" class="section">
+    <div class="section-heading"><h2>Results</h2></div>
+    <h3>Closed-loop success (%)</h3>
+    <div class="scores" id="planning" tabindex="0"><table aria-label="Closed-loop planning success in percent"><thead><tr><th scope="col">Model</th><th scope="col">TwoRoom</th><th scope="col">PushT</th><th scope="col">Reacher</th><th scope="col">Cube</th><th scope="col">Mean</th><th scope="col">Solve (ms)</th></tr></thead><tbody><tr><th scope="row">PLDM</th><td>94.5 <span>± 0.5</span></td><td>81.0 <span>± 1.3</span></td><td>88.7 <span>± 3.0</span></td><td>56.8 <span>± 1.5</span></td><td>80.3 <span>± 0.8</span></td><td>544.7</td></tr>
+<tr><th scope="row">LeWM <small>SIGReg</small></th><td>83.2 <span>± 0.6</span></td><td>93.8 <span>± 1.2</span></td><td>93.0 <span>± 2.3</span></td><td>63.3 <span>± 0.3</span></td><td>83.3 <span>± 0.7</span></td><td>572.4</td></tr>
+<tr><th scope="row">LeWM <small>WEMReg</small></th><td>95.4 <span>± 1.5</span></td><td>94.3 <span>± 1.6</span></td><td>91.0 <span>± 0.5</span></td><td>62.6 <span>± 0.8</span></td><td>85.8 <span>± 0.6</span></td><td>—</td></tr>
+<tr><th scope="row">Fast-LeWM</th><td>87.3 <span>± 0.3</span></td><td>94.2 <span>± 1.0</span></td><td>92.8 <span>± 3.4</span></td><td>67.2 <span>± 0.6</span></td><td>85.4 <span>± 1.0</span></td><td>144.0</td></tr>
+<tr><th scope="row">SALT</th><td>96.3 <span>± 0.3</span></td><td>84.0 <span>± 1.3</span></td><td>93.2 <span>± 5.8</span></td><td class="best">89.8 <span>± 0.8</span></td><td>90.8 <span>± 1.9</span></td><td>66.1</td></tr>
+<tr><th scope="row">L²WM</th><td class="best">97.7 <span>± 0.8</span></td><td class="best">96.0 <span>± 1.0</span></td><td class="best">95.3 <span>± 0.8</span></td><td>84.3 <span>± 1.0</span></td><td class="best">93.3 <span>± 0.1</span></td><td>59.3</td></tr>
+</tbody></table></div>
+    <h3>Open-loop success (%)</h3>
+    <div class="scores" id="open_loop" tabindex="0"><table aria-label="Open-loop planning success in percent"><thead><tr><th scope="col">Model</th><th scope="col">TwoRoom</th><th scope="col">PushT</th><th scope="col">Reacher</th><th scope="col">Cube</th><th scope="col">Mean</th></tr></thead><tbody><tr><th scope="row">PLDM</th><td>82.1 <span>± 1.5</span></td><td>73.5 <span>± 1.3</span></td><td>54.2 <span>± 2.4</span></td><td>52.7 <span>± 1.3</span></td><td>65.6 <span>± 0.8</span></td></tr>
+<tr><th scope="row">LeWM <small>SIGReg</small></th><td>69.2 <span>± 2.8</span></td><td>66.3 <span>± 1.0</span></td><td>55.0 <span>± 2.3</span></td><td>57.2 <span>± 1.0</span></td><td>61.9 <span>± 1.0</span></td></tr>
+<tr><th scope="row">LeWM <small>WEMReg</small></th><td>90.5 <span>± 1.8</span></td><td>88.7 <span>± 2.0</span></td><td>57.0 <span>± 3.1</span></td><td>60.7 <span>± 1.9</span></td><td>74.2 <span>± 1.3</span></td></tr>
+<tr><th scope="row">Fast-LeWM</th><td>81.2 <span>± 0.3</span></td><td>54.5 <span>± 4.0</span></td><td>37.3 <span>± 2.5</span></td><td>59.0 <span>± 1.3</span></td><td>58.0 <span>± 1.8</span></td></tr>
+<tr><th scope="row">SALT</th><td>98.3 <span>± 0.5</span></td><td>73.8 <span>± 2.8</span></td><td>57.0 <span>± 3.3</span></td><td class="best">80.8 <span>± 1.3</span></td><td>77.5 <span>± 0.6</span></td></tr>
+<tr><th scope="row">L²WM</th><td class="best">98.5 <span>± 0.8</span></td><td class="best">90.3 <span>± 2.4</span></td><td class="best">59.7 <span>± 2.0</span></td><td>74.5 <span>± 1.0</span></td><td class="best">80.8 <span>± 0.6</span></td></tr>
+</tbody></table></div>
+    <figure class="study performance"><div class="pair"><div><img loading="lazy" width="4942" height="1724" src="assets/paper/performance.svg" alt="Rollout dependencies and mean dynamics time. LeWM 569.4 ms, Fast-LeWM 135.3 ms, L²WM 52.2 ms."></div><div aria-hidden="true"><img loading="lazy" width="4942" height="1724" src="assets/paper/performance.svg" alt="Rollout dependencies and mean dynamics time. LeWM 569.4 ms, Fast-LeWM 135.3 ms, L²WM 52.2 ms."></div></div></figure>
+    <figure class="study mechanism"><div class="pair"><div><img loading="lazy" width="4896" height="2162" src="assets/paper/mechanism.svg" alt="Paired TwoRoom and Cube trials with adaptive and fixed update directions."></div><div aria-hidden="true"><img loading="lazy" width="4896" height="2162" src="assets/paper/mechanism.svg" alt="Paired TwoRoom and Cube trials with adaptive and fixed update directions."></div></div><figcaption>With the same weights and matched update lengths, fixing the initial directions throughout a rollout reduces mean success by 5.9 percentage points. These paired examples show the difference at a doorway and during a lift.</figcaption></figure>
+  </section>
+  <section id="bibtex" class="section text-layout">
+    <h2>BibTeX</h2>
+    <pre><code>@misc{l2wm2026,
+  title = {The Geometry of Action-Induced Change in World Models},
+  author = {Yao, Yupu and Cheng, Lu},
+  year = {2026}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap"><span class="identity"><img class="type" src="./assets/wordmark.svg" width="66" height="21" alt="L²WM"></span></footer>
+<script type="module" src="preview.js?v=udv-8f9333a8"></script>
+<script type="module" src="planning.js?v=results-1"></script>
+<script type="module" src="rank/inline.js"></script>
+</body>
+</html>

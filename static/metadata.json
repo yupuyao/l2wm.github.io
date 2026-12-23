@@ -1,0 +1,39 @@
+{
+  "initial_position": [
+    60,
+    112
+  ],
+  "agent_radius": 7.0,
+  "image_size": 224,
+  "history_size": 3,
+  "latent_size": 192,
+  "action_block": 5,
+  "model": "L2WM | rank 32 | 4 heads | independent U/V",
+  "checkpoint": "TwoRoom UDV epoch 10",
+  "decoder": "192 -> 128 -> 64 -> 2, SiLU",
+  "runtime": "Browser ONNX FP32; fused predictor and position decoder; optional encoder",
+  "room": "Static simulator background; no simulator dynamics at runtime",
+  "decoder_parameters": 33090,
+  "predictor_parameters": 1610368,
+  "val_mean_distance_px": 0.32676374912261963,
+  "model_version": "udv_20261219_181621_29419",
+  "checkpoint_sha256": "8f9333a850106deaa4beefc3771056070615f7f47ba62ad435f8df28f20b2d3a",
+  "action_mean": [
+    0.0030934159554243212,
+    -0.05298253984909538
+  ],
+  "action_std": [
+    0.867547357428919,
+    0.8686383074906906
+  ],
+  "files": {
+    "decoder.onnx": "cd9e9ae2e2be2708977910d0c06efc4b57e3cbeffadb651c62662b56fc970ae9",
+    "encoder.onnx": "f5a8cd9e2edac5fe2dd240132acaaae7c781a6a03d3439a7a9b9d02ab4f278bf",
+    "encoder_validation.json": "eb17783d1ab396f8dc3503b950a6755dd0187a48b04acc5c44fd01211f3b3925",
+    "initial.json": "d23fff65b5c7a8af6102ea2ea322266c1ae39b01019c757ef61946dc4cf82857",
+    "predictor.onnx": "5fa87451d692256aecfea7d65497e50af6fcede413fbdee53b5759f62a082abd",
+    "starts.json": "35a3c3c489224535f1657f90c9105216793035859d62720ab108004bb10532d3",
+    "step.onnx": "d86b30fd79597684d49f817d56944a9b50ad8081e00898bde15a9b5128b54b9d",
+    "validation.json": "810ccd96852729cfaed3d0ee7591157879e421b671fbf06040ad3e2b33af0448"
+  }
+}

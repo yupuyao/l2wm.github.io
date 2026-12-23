@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>L²WM — Live Lab</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../site.css?v=paper-8">
+  <link rel="stylesheet" href="../live.css">
+</head>
+<body class="lab">
+<header class="masthead wrap">
+  <a class="identity" href="../" aria-label="L²WM project home"><img class="mark" src="../assets/mark.svg" width="40" height="32" alt=""><img class="type" src="../assets/wordmark.svg" width="66" height="21" alt="L²WM"></a>
+  <nav aria-label="Project resources">
+    <a class="nav-explore" href="../"><span aria-hidden="true">←</span> Project</a>
+    <a href="https://github.com/yupuyao/l2wm" target="_blank" rel="noopener">Code <span aria-hidden="true">⌘</span></a>
+    <a href="https://huggingface.co/collections/greycat111/l2wm-6b2c0234d4088ad35e103a13" target="_blank" rel="noopener">Weight <span aria-hidden="true">&#8599;</span></a>
+    <!-- TODO: replace aria-disabled with href="https://arxiv.org/abs/ARXIV_ID" when available -->
+    <a class="paper-pending" aria-disabled="true" title="Coming soon on arXiv">Paper <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="workspace wrap">
+  <section class="control-panel" aria-label="Manual controls">
+    <div class="lab-heading">
+      <h1>Live Lab</h1>
+      <span class="connection" id="connection" role="status">Loading model</span>
+    </div>
+    <div class="drive">
+      <div id="joystick" class="joystick" role="group" aria-label="Drag to steer or use WASD and arrow keys">
+        <svg class="dial" viewBox="-100 -100 200 200" fill="none" aria-hidden="true">
+          <circle r="81" fill="#f6f8fe" stroke="#d4dfed"/>
+          <path d="M-81 0H81 M0 -81V81" stroke="#c9d5eb" stroke-dasharray="3 4"/>
+          <path id="ticks" stroke="#8799b6" stroke-width="1.35"/>
+          <path d="M0 -99V-86 M0 99V86 M-99 0H-86 M99 0H86" stroke="#344968" stroke-width="2.4"/>
+          <g id="bearing" opacity="0">
+            <path id="vector" d="M0 0H54" stroke="currentColor" stroke-width="2"/>
+            <path d="M94 -14 A95 95 0 0 1 94 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div id="knob"></div>
+      </div>
+      <p class="keyboard-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>or arrow keys</span></p>
+    </div>
+    <div class="tuning">
+      <label class="strength" for="strength">Strength <output id="strength-value">0.35</output></label>
+      <input id="strength" type="range" min="0.1" max="1" value="0.35" step="0.05">
+      <div class="start-picker"><span>Start</span>
+        <div class="segmented" role="group" aria-label="Starting room">
+          <button id="start-left" aria-pressed="true">Left</button>
+          <button id="start-right" aria-pressed="false">Right</button>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="reset" title="Reset (R)" aria-keyshortcuts="r">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.2 2v5.1h5.1 M3.4 7A7.1 7.1 0 1 1 3 12"/></svg>
+        Reset <kbd>R</kbd>
+      </button>
+      <button id="pause" title="Pause or resume (Space)" aria-keyshortcuts="Space" aria-pressed="false">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="pause-glyph" d="M5 3h3v14H5zM12 3h3v14h-3z"/>
+          <path class="resume-glyph" d="M5 2.5 17 10 5 17.5Z"/>
+        </svg>
+        <span>Pause</span> <kbd>Space</kbd>
+      </button>
+    </div>
+  </section>
+  <section class="stage" aria-label="Model-predicted TwoRoom">
+    <div class="stage-head">
+      <h2>TwoRoom</h2>
+      <span id="step-label">Step 0</span>
+      <span class="hint">Click to set a goal</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="world" width="1120" height="1120" aria-label="Set a goal in TwoRoom. Use WASD or arrow keys for manual movement."></canvas>
+      <div class="stage-note" id="stage-note" role="alert" hidden></div>
+    </div>
+    <div class="stage-foot">
+      <span id="nav-status" role="status">Manual</span>
+      <span id="goal-distance" title="Decoded distance to target"></span>
+      <button id="cancel-goal" disabled>Cancel</button>
+    </div>
+  </section>
+  <section class="planning-panel" aria-label="Planning and timing">
+    <div class="options">
+      <h2>Planning</h2>
+      <label class="toggle"><input id="replanning" type="checkbox">Replanning</label>
+      <label class="interval" for="replan-every"><span>Every</span>
+        <select disabled id="replan-every" aria-label="Replanning interval" title="One model step equals five environment frames">
+          <option value="1">1 step</option><option value="2">2 steps</option>
+          <option value="3">3 steps</option><option value="4">4 steps</option>
+          <option value="5" selected>5 steps</option>
+        </select>
+      </label>
+      <label class="toggle"><input type="checkbox" id="trail" checked>Show path</label>
+    </div>
+    <div class="metrics" aria-label="Performance">
+      <h2>Latency</h2>
+      <div class="metric primary" title="Fused predictor and decoder"><span>Predictor + decoder</span><span class="short">Inference</span><b id="dynamics-ms">—</b></div>
+      <canvas id="latency" width="600" height="96" aria-label="Recent inference times"></canvas>
+      <div class="metric"><span>CEM solve</span><b id="plan-ms">—</b></div>
+      <div class="metric"><span>Re-encode</span><b id="encoder-ms">—</b></div>
+      <div class="metric"><span>Round trip</span><b id="roundtrip-ms">—</b></div>
+    </div>
+  </section>
+  <div class="key" aria-label="Trajectory legend">
+  <span><i class="sample"></i>Candidates</span><span><i class="selected"></i>Plan</span><span><i class="actual"></i>Rollout</span>
+</div>
+</main>
+  <section id="bibtex" class="wrap section text-layout">
+    <h2>BibTeX</h2>
+    <pre><code>@misc{l2wm2026,
+  title = {The Geometry of Action-Induced Change in World Models},
+  author = {Yao, Yupu and Cheng, Lu},
+  year = {2026}
+}</code></pre>
+  </section>
+<script type="module" src="./lab.js?v=udv-8f9333a8"></script>
+</body>
+</html>
