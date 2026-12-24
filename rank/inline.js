@@ -1,12 +1,11 @@
 // Start each film when the viewer reaches it, preserving its position on scroll.
-function observeFilm(film) {
-  const query = film.querySelector('source[media]')?.media;
+function observeFilm(film, query) {
   const portrait = query ? matchMedia(query) : null;
   let usingPortrait = portrait?.matches;
   let visible = false;
   let waitForPlay = false;
 
-  if (film.controls) {
+  if (film.id === 'overview') {
     waitForPlay = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
     film.addEventListener('play', () => { waitForPlay = false; });
     film.addEventListener('pause', () => {
@@ -38,4 +37,6 @@ function observeFilm(film) {
   portrait?.addEventListener('change', syncPlayback);
 }
 
-document.querySelectorAll('#overview, #low-rank video').forEach(observeFilm);
+observeFilm(document.querySelector('#overview'));
+const rankFilm = document.querySelector('#low-rank video');
+observeFilm(rankFilm, rankFilm.querySelector('source[media]').media);

@@ -92,17 +92,34 @@ nav a:hover span,.lab-preview:hover .preview-enter {transform:translate(2px,-2px
 .section {border-top:1px solid var(--line);padding-block:clamp(40px,5.5vw,92px) clamp(68px,7.5vw,120px)}
 .section-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(32px,4vw,66px)}
 .section h2 {font-size:clamp(36px,4.1vw,64px);font-weight:500;line-height:1;letter-spacing:-.06em}
-/* Only the two displayed cases determine these ratios. */
-#overview {
-  display:block;
-  width:min(100%,156svh);
-  height:auto;
-  aspect-ratio:16/9;
-  margin:2svh auto clamp(36px,6.4svh,90px);
-  scroll-margin-top:6svh;
-  background:#091320;
+
+/* The film shares the page's white ground. Keep playback tools outside the artwork. */
+.overview-player {width:min(100%,148svh);margin:2svh auto 0}
+#overview {display:block;width:100%;height:auto;aspect-ratio:16/9;scroll-margin-top:5svh;background:var(--paper)}
+#overview:not([controls]) {cursor:pointer}
+.film-controls:not([hidden]) {display:flex;align-items:center;gap:6px;color:var(--quiet);margin:10px -12px 0}
+.film-controls button {width:44px;height:44px;flex:none}
+.film-controls button:hover {color:var(--blue)}
+.film-controls svg {display:block;margin:auto}
+.play-toggle.playing .play,.play-toggle:not(.playing) .pause {display:none}
+.film-controls input {
+  appearance:none;margin:0;min-width:0;flex:1;height:44px;cursor:pointer;
+  background:linear-gradient(to right,var(--blue) var(--progress,0%),var(--line) 0) center/100% 2px no-repeat;
 }
-#experience {padding-block:clamp(36px,6.4svh,90px) clamp(56px,9svh,112px)}
+.film-controls input::-webkit-slider-thumb {appearance:none;width:8px;height:8px;background:var(--blue);border-radius:50%}
+.film-controls input::-moz-range-thumb {width:8px;height:8px;background:var(--blue);border:0;border-radius:50%}
+.film-controls input::-moz-range-track {background:transparent}
+@media (max-width:740px) and (orientation:portrait) {
+  /* The title in the footage already has a 6% inset. */
+  #overview {width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))}
+  .film-controls:not([hidden]) {margin-top:2px}
+}
+.overview-player:not(.expanded) .restore,.overview-player.expanded .enlarge {display:none}
+.overview-player.expanded {position:fixed;inset:0;z-index:5;width:100%;margin:0;background:var(--paper)}
+.expanded #overview {width:100%;height:calc(100% - 54px);object-fit:contain;margin:0}
+.expanded .film-controls {max-width:1300px;width:calc(100% - 32px);margin-inline:auto}
+body:has(.overview-player.expanded) {overflow:hidden}
+#experience {border-top:0;padding-block:clamp(36px,6.4svh,90px) clamp(56px,9svh,112px)}
 #experience .section-heading {margin-bottom:clamp(36px,6.7svh,80px)}
 #speed-showcases {display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6.3vw,100px)}
 .speed-task {container-type:inline-size;min-width:0}
